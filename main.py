@@ -3,7 +3,7 @@ from database import Create_tables
 import os
 from database import get_connection
 from auth import login,hash_password,register_user
-from admin import add_student,dele_stude,view_stude,update_student
+from admin import add_student,dele_stude,view_stude,update_student,view_student
 
 
 def admin_menu():
@@ -49,9 +49,25 @@ def admin_menu():
         else:
             print("Invaild Choice. Try Again")
             
-            
-            
+def studenr_menu(username):
+    while True:
+        print("\n----Student Menu----")
+        print("1. View My Record")
+        print("2. Logout")
         
+        choice = input("Enter Choice: ")
+        
+        if choice == "1":
+            view_student(username)
+        elif choice == "2":
+            print("Logged out.")
+            break
+        else:
+            print("Invalid choice.")
+            
+            
+
+# register_user("student1", "stu123", role="student")
 def main():
     Create_tables()
     print("----Student Record----")
@@ -63,6 +79,8 @@ def main():
         admin_menu()
     elif role== "student":
         print("Welcome Student")
+        studenr_menu(username)
     else:
         print("Invaild credantials")
+
 main()
